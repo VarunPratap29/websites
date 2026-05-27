@@ -64,58 +64,10 @@
   @keyframes corePulse { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1); } }
   
   /* MYSTERIOUS TITLE & REFLECTION */
-  .hero-title-container {
-    position: relative;
-    display: inline-block;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeUp 1.5s ease 0.5s forwards;
-  }
-  .hero-title {
-    font-size: clamp(48px, 14vw, 130px);
-    font-weight: 700;
-    letter-spacing: 0.4em; /* Spread out */
-    line-height: 1;
-    color: rgba(255,255,255,0.05); /* Barely visible text fill */
-    text-shadow:
-      0 0 5px rgba(255,255,255,0.1),
-      0 0 20px rgba(77,163,255,0.6),
-      0 0 60px rgba(77,163,255,0.4),
-      0 0 100px rgba(123,97,255,0.2),
-      0 20px 50px rgba(0,0,0,0.9); /* Heavy shadow underneath */
-    filter: blur(1.5px); /* Slightly obscure/blur the text itself */
-    position: relative;
-    z-index: 2;
-    animation: titleBreathe 6s ease-in-out infinite alternate 2s;
-  }
-  /* The Reflection */
-  .hero-title::after {
-    content: 'EVORA';
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    font-size: clamp(48px, 14vw, 130px);
-    font-weight: 700;
-    letter-spacing: 0.4em;
-    line-height: 1;
-    text-align: center;
-    color: rgba(255,255,255,0.02);
-    text-shadow:
-      0 0 10px rgba(77,163,255,0.15),
-      0 -10px 30px rgba(123,97,255,0.1); /* Upward glow for reflection */
-    transform: scaleY(-1); /* Flip it */
-    transform-origin: top center;
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent 70%);
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent 70%);
-    filter: blur(4px); /* Extra blur for the "watery/black floor" reflection */
-    pointer-events: none;
-    z-index: 1;
-  }
-  @keyframes titleBreathe {
-    0% { letter-spacing: 0.35em; }
-    100% { letter-spacing: 0.45em; }
-  }
+  .hero-title-container { position: relative; display: inline-block; opacity: 0; transform: translateY(20px); animation: fadeUp 1.5s ease 0.5s forwards; }
+  .hero-title { font-size: clamp(48px, 14vw, 130px); font-weight: 700; letter-spacing: 0.4em; line-height: 1; color: rgba(255,255,255,0.05); text-shadow: 0 0 5px rgba(255,255,255,0.1), 0 0 20px rgba(77,163,255,0.6), 0 0 60px rgba(77,163,255,0.4), 0 0 100px rgba(123,97,255,0.2), 0 20px 50px rgba(0,0,0,0.9); filter: blur(1.5px); position: relative; z-index: 2; animation: titleBreathe 6s ease-in-out infinite alternate 2s; }
+  .hero-title::after { content: 'EVORA'; position: absolute; top: 100%; left: 0; width: 100%; font-size: clamp(48px, 14vw, 130px); font-weight: 700; letter-spacing: 0.4em; line-height: 1; text-align: center; color: rgba(255,255,255,0.02); text-shadow: 0 0 10px rgba(77,163,255,0.15), 0 -10px 30px rgba(123,97,255,0.1); transform: scaleY(-1); transform-origin: top center; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent 70%); mask-image: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent 70%); filter: blur(4px); pointer-events: none; z-index: 1; }
+  @keyframes titleBreathe { 0% { letter-spacing: 0.35em; } 100% { letter-spacing: 0.45em; } }
   
   .hero-subtitle { font-size: clamp(12px, 2.5vw, 18px); font-weight: 300; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 24px; opacity: 0; animation: fadeUp 1.5s ease 1s forwards; }
   .hero-tagline { font-size: clamp(14px, 3vw, 20px); font-weight: 400; letter-spacing: 0.1em; color: rgba(255,255,255,0.3); margin-top: 32px; opacity: 0; animation: fadeUp 1.5s ease 1.3s forwards; }
@@ -186,6 +138,34 @@
   .hook-word .glow-letter { background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
   .hook-index { font-size: 11px; letter-spacing: 0.2em; color: rgba(255,255,255,0.15); }
 
+  /* ==========================================
+     NEW: TRANSMISSIONS (COMMENTS) SECTION 
+     ========================================== */
+  .comments-section { flex-direction: column; padding: 120px 24px; gap: 48px; }
+  .comments-header { text-align: center; max-width: 600px; margin: 0 auto; }
+  .comments-label { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(77,163,255,0.4); margin-bottom: 16px; }
+  .comments-title { font-size: clamp(24px, 5vw, 40px); font-weight: 600; letter-spacing: 0.1em; background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 16px; }
+  .comments-subtitle { font-size: 13px; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; line-height: 1.6; }
+  .comment-form { width: 100%; max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; opacity: 0; transform: translateY(20px); transition: all 1s ease 0.2s; }
+  .comments-section.visible .comment-form { opacity: 1; transform: translateY(0); }
+  .form-row { display: flex; gap: 12px; }
+  .form-input { width: 100%; padding: 14px 20px; font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--white); background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; outline: none; transition: all 0.3s ease; letter-spacing: 0.02em; }
+  .form-input::placeholder { color: rgba(255,255,255,0.2); }
+  .form-input:focus { border-color: rgba(123,97,255,0.4); background: rgba(123,97,255,0.03); box-shadow: 0 0 20px rgba(123,97,255,0.08); }
+  textarea.form-input { resize: vertical; min-height: 100px; }
+  .submit-btn { align-self: flex-end; padding: 12px 32px; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); background: linear-gradient(135deg, rgba(77,163,255,0.15), rgba(123,97,255,0.15)); border: 1px solid rgba(123,97,255,0.3); border-radius: 60px; cursor: pointer; transition: all 0.3s ease; }
+  .submit-btn:hover { background: linear-gradient(135deg, rgba(77,163,255,0.25), rgba(123,97,255,0.25)); border-color: rgba(123,97,255,0.5); box-shadow: 0 0 25px rgba(123,97,255,0.15); transform: translateY(-1px); }
+  .comments-list { width: 100%; max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .comment-card { padding: 24px; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.04); border-radius: 16px; position: relative; overflow: hidden; animation: fadeInCard 0.5s ease forwards; }
+  .comment-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(77,163,255,0.15), rgba(123,97,255,0.15), transparent); }
+  .comment-card::after { content: ''; position: absolute; bottom: 0; right: 0; width: 40px; height: 40px; border-top: 1px solid rgba(123,97,255,0.05); border-left: 1px solid rgba(123,97,255,0.05); border-radius: 16px 0 0 0; opacity: 0.5; }
+  @keyframes fadeInCard { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .comment-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .comment-name { font-size: 13px; font-weight: 600; letter-spacing: 0.05em; background: linear-gradient(90deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .comment-time { font-size: 10px; letter-spacing: 0.1em; color: rgba(255,255,255,0.15); text-transform: uppercase; }
+  .comment-text { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.5); letter-spacing: 0.02em; }
+  .no-comments { text-align: center; padding: 40px; color: rgba(255,255,255,0.15); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; border: 1px dashed rgba(255,255,255,0.05); border-radius: 16px; }
+
   /* FINAL SECTION */
   .final-section { flex-direction: column; padding: 120px 24px 80px; position: relative; }
   .final-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(77,163,255,0.06) 0%, rgba(123,97,255,0.03) 30%, transparent 70%); pointer-events: none; }
@@ -224,6 +204,7 @@
     .waitlist-form { flex-direction: column; }
     .waitlist-btn { width: 100%; }
     .teaser-card { padding: 28px; }
+    .form-row { flex-direction: column; }
   }
 </style>
 </head>
@@ -240,6 +221,7 @@
     <li><a href="#hero">Origin</a></li>
     <li><a href="#teaser">Signal</a></li>
     <li><a href="#hooks">Protocol</a></li>
+    <li><a href="#transmissions">Transmissions</a></li>
     <li><a href="#final">Reveal</a></li>
   </ul>
 </nav>
@@ -325,6 +307,29 @@
   <div class="hook-item" data-reveal><div class="hook-word">RECO<span class="glow-letter">V</span>ERS</div><div class="hook-index">006</div></div>
 </section>
 
+<!-- ========================================== -->
+<!-- NEW: TRANSMISSIONS (COMMENTS) SECTION      -->
+<!-- ========================================== -->
+<section class="comments-section" id="transmissions" data-reveal>
+  <div class="comments-header">
+    <div class="comments-label">OPEN FREQUENCY</div>
+    <h2 class="comments-title">TRANSMISSIONS</h2>
+    <p class="comments-subtitle">What signals are you detecting? Share your thoughts on the evolution.</p>
+  </div>
+
+  <form class="comment-form" id="commentForm">
+    <div class="form-row">
+      <input type="text" class="form-input" placeholder="Your Designation (Name)" required id="commentName">
+    </div>
+    <textarea class="form-input" placeholder="Transmit your signal..." required id="commentText"></textarea>
+    <button type="submit" class="submit-btn">TRANSMIT</button>
+  </form>
+
+  <div class="comments-list" id="commentsList">
+    <!-- Comments will be injected here -->
+  </div>
+</section>
+
 <section class="final-section" id="final" data-reveal>
   <div class="final-glow"></div>
   <div class="final-content">
@@ -345,11 +350,41 @@
 
 <div class="toast" id="toast">
   <div class="toast-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-  <span>You're on the list. The evolution awaits.</span>
+  <span id="toastMessage">You're on the list. The evolution awaits.</span>
 </div>
 
+<!-- Firebase SDKs (Compat version for vanilla HTML/JS) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
-  // LOADER
+  // ==========================================
+  // FIREBASE (Wrapped in try-catch so page doesn't break)
+  // ==========================================
+  let db = null;
+  try {
+    const firebaseConfig = {
+      apiKey: "AIzaSyAcEmoO-DtcdJXjkJDcpqIMeTJ_lCOShYI",           // ← Replace with your real keys
+      authDomain: "evora-firebase.firebaseapp.com",
+      projectId: "evora-firebase",
+      storageBucket: "evora-firebase.firebasestorage.app",
+      messagingSenderId: "964301046009",
+      appId: "1:964301046009:web:c3273c892b093e052ea228"
+    };
+    const app = firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    console.log("✅ Firebase connected");
+  } catch (err) {
+    console.warn("⚠️ Firebase failed to load. Comments will use local storage fallback.", err);
+  }
+
+  // ==========================================
+  // LOADER (Always runs, independent of Firebase)
+  // ==========================================
   window.addEventListener('load', () => {
     setTimeout(() => {
       document.getElementById('loader').classList.add('hidden');
@@ -357,7 +392,9 @@
     }, 1500);
   });
 
+  // ==========================================
   // COUNTDOWN
+  // ==========================================
   const targetDate = new Date('2026-07-01T00:00:00').getTime();
   function updateCountdown() {
     const now = new Date().getTime();
@@ -377,13 +414,17 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
+  // ==========================================
   // SCROLL REVEAL
+  // ==========================================
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
   }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
   document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
 
+  // ==========================================
   // PARTICLES
+  // ==========================================
   const canvas = document.getElementById('particle-canvas');
   const ctx = canvas.getContext('2d');
   let particles = [], mouseX = 0, mouseY = 0;
@@ -417,24 +458,123 @@
   function animateParticles() { ctx.clearRect(0, 0, canvas.width, canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animateParticles); }
   animateParticles();
 
+  // ==========================================
+  // TOAST HELPER
+  // ==========================================
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMessage').textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  // ==========================================
   // WAITLIST FORM
+  // ==========================================
   document.getElementById('waitlistForm').addEventListener('submit', (e) => {
     e.preventDefault();
     if (document.getElementById('emailInput').value) {
-      const toast = document.getElementById('toast'); toast.classList.add('show');
+      showToast("You're on the list. The evolution awaits.");
       document.getElementById('emailInput').value = '';
-      setTimeout(() => toast.classList.remove('show'), 4000);
     }
   });
 
+  // ==========================================
+  // COMMENTS (Firebase if available, localStorage fallback)
+  // ==========================================
+  function formatTime(timestamp) {
+    const date = new Date(timestamp);
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + 
+           ' · ' + date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function escapeHTML(str) {
+    const div = document.createElement('div');
+    div.appendChild(document.createTextNode(str));
+    return div.innerHTML;
+  }
+
+  function renderComments(comments) {
+    const list = document.getElementById('commentsList');
+    if (comments.length === 0) {
+      list.innerHTML = '<div class="no-comments">No transmissions detected yet. Be the first.</div>';
+      return;
+    }
+    list.innerHTML = comments.map(c => `
+      <div class="comment-card">
+        <div class="comment-meta">
+          <div class="comment-name">${escapeHTML(c.name)}</div>
+          <div class="comment-time">${formatTime(c.time)}</div>
+        </div>
+        <div class="comment-text">${escapeHTML(c.text)}</div>
+      </div>
+    `).join('');
+  }
+
+  // Load comments: Firebase real-time OR localStorage fallback
+  let localComments = JSON.parse(localStorage.getItem('evoraComments') || '[]');
+
+  if (db) {
+    // ✅ FIREBASE MODE: Real-time sync for everyone
+    db.collection("landingComments")
+      .orderBy("time", "desc")
+      .onSnapshot((snapshot) => {
+        const comments = snapshot.docs.map(doc => doc.data());
+        renderComments(comments);
+      }, (err) => {
+        console.warn("Firebase read failed, using local fallback", err);
+        renderComments(localComments);
+      });
+  } else {
+    // ✅ FALLBACK MODE: localStorage only (visible to you only)
+    renderComments(localComments);
+  }
+
+  // Submit comment
+  document.getElementById('commentForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('commentName').value.trim();
+    const text = document.getElementById('commentText').value.trim();
+    
+    if (name && text) {
+      const newComment = { name, text, time: Date.now() };
+
+      if (db) {
+        // Save to Firebase
+        db.collection("landingComments").add(newComment)
+          .then(() => {
+            showToast("Transmission received. Signal logged globally.");
+            document.getElementById('commentName').value = '';
+            document.getElementById('commentText').value = '';
+          })
+          .catch((error) => {
+            console.error("Firebase write failed:", error);
+            showToast("Transmission failed. Try again.");
+          });
+      } else {
+        // Fallback: save to localStorage
+        localComments.push(newComment);
+        localStorage.setItem('evoraComments', JSON.stringify(localComments));
+        renderComments(localComments);
+        showToast("Transmission received (saved locally).");
+        document.getElementById('commentName').value = '';
+        document.getElementById('commentText').value = '';
+      }
+    }
+  });
+
+  // ==========================================
   // SMOOTH SCROLL
+  // ==========================================
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
       e.preventDefault(); document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
     });
   });
 
+  // ==========================================
   // CURSOR GLOW
+  // ==========================================
   const cursorGlow = document.createElement('div');
   cursorGlow.style.cssText = `position:fixed;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(123,97,255,0.03) 0%,transparent 70%);pointer-events:none;z-index:1;transform:translate(-50%,-50%);`;
   document.body.appendChild(cursorGlow);
